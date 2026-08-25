@@ -12,4 +12,9 @@ import lombok.experimental.FieldDefaults;
 public class AuthorFilter {
     @QueryParam("name")
     String name;
+
+    @Override
+    public String toString() {
+        return "name='" + name;
+    }
 }

@@ -25,6 +25,9 @@
         <skipITs>true</skipITs>
         <sonar-maven-plugin.version>3.11.0.3922</sonar-maven-plugin.version>
         <sonar.coverage.jacoco.xmlReportPaths>target/site/jacoco/jacoco.xml</sonar.coverage.jacoco.xmlReportPaths>
+        <sonar.host.url>http://localhost:9000</sonar.host.url>
+        <sonar.projectKey>book-api</sonar.projectKey>
+        <sonar.projectName>book-api</sonar.projectName>
         <surefire-plugin.version>3.5.6</surefire-plugin.version>
     </properties>
 

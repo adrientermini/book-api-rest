@@ -12,7 +12,6 @@ import java.time.LocalDate;
 @NoArgsConstructor
 @AllArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE)
-@ToString
 public class BookFilter {
     @QueryParam("title")
     String title;
@@ -25,4 +24,12 @@ public class BookFilter {
 
     @QueryParam("author")
     String author;
+
+    @Override
+    public String toString() {
+        return "title='" + title + '\'' +
+                ", genre=" + genre +
+                ", releaseDate=" + releaseDate +
+                ", author='" + author + '\'';
+    }
 }

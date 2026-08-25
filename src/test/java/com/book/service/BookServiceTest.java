@@ -115,12 +115,7 @@ class BookServiceTest {
     void createBook_shouldThrowNotFoundExceptionWhenAuthorNotFound() {
         // Given
         BookDto bookDto = random.nextObject(BookDto.class);
-        BookEntity mappedBook = new BookEntity();
 
-        Long id = random.nextLong();
-        mappedBook.setId(id);
-
-        given(bookMapper.toBookEntity(bookDto)).willReturn(mappedBook);
         given(authorRepository.findByIdOptional(bookDto.getAuthorId())).willReturn(Optional.empty());
 
         // When / Then

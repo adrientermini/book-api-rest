@@ -54,12 +54,12 @@ public class BookService {
         BookEntity book = bookRepository.findByIdOptional(id)
                 .orElseThrow(() -> new NotFoundException("Book not found with id: " + id));
 
-        bookMapper.updateBookFromDto(bookDto, book);
-
         AuthorEntity author = authorRepository.findByIdOptional(bookDto.getAuthorId())
                 .orElseThrow(() -> new NotFoundException("Author not found with id: " + bookDto.getAuthorId()));
 
+        bookMapper.updateBookFromDto(bookDto, book);
         book.setAuthor(author);
+
         bookRepository.persist(book);
 
         return book.getId();

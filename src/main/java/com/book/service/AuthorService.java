@@ -47,7 +47,10 @@ public class AuthorService {
 
     public AuthorDetailDto getAuthorById(Long id) {
         return authorRepository.findByIdOptional(id)
-                .map(authorMapper::toAuthorDetailDto)
+                .map(author -> {
+                    LOG.infov("|{0} | getAuthorById| Author found with id: {1}", userService.getUsername(), id);
+                    return authorMapper.toAuthorDetailDto(author);
+                })
                 .orElseThrow(() -> {
                     LOG.warnv("|{0} | getAuthorById| Author not found with id: {1}", userService.getUsername(), id);
                     return new NotFoundException("Author not found with id: " + id);

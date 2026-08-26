@@ -42,7 +42,7 @@ class AuthorServiceTest {
     @Mock
     AuthorMapper authorMapper;
     @Mock
-    UserService currentUser;
+    UserService userService;
 
     @Test
     @DisplayName("getAllAuthors - Should return the list of all authors")
@@ -50,6 +50,7 @@ class AuthorServiceTest {
         // Given
         List<AuthorEntity> authors = random.objects(AuthorEntity.class, 5).toList();
         given(authorRepository.listAll()).willReturn(authors);
+        given(userService.getUsername()).willReturn("test");
 
         // When
         List<AuthorListDisplayDto> result = authorService.getAllAuthors();
@@ -69,6 +70,7 @@ class AuthorServiceTest {
         AuthorFilter filters = random.nextObject(AuthorFilter.class);
 
         given(authorRepository.searchByFilters(filters)).willReturn(authors);
+        given(userService.getUsername()).willReturn("test");
 
         // When
         List<AuthorListDisplayDto> result = authorService.searchByFilters(filters);
@@ -90,6 +92,7 @@ class AuthorServiceTest {
 
         given(authorRepository.findByIdOptional(authorId)).willReturn(Optional.of(author));
         given(authorMapper.toAuthorDetailDto(author)).willReturn(authorDetailDto);
+        given(userService.getUsername()).willReturn("test");
 
         // When
         AuthorDetailDto result = authorService.getAuthorById(authorId);
@@ -105,6 +108,7 @@ class AuthorServiceTest {
         Long authorId = random.nextLong();
 
         given(authorRepository.findByIdOptional(authorId)).willReturn(Optional.empty());
+        given(userService.getUsername()).willReturn("test");
 
         // When / Then
         NotFoundException ex = assertThrows(NotFoundException.class, () -> authorService.getAuthorById(authorId));
@@ -122,6 +126,7 @@ class AuthorServiceTest {
         mappedAuthor.setId(id);
 
         given(authorMapper.toAuthorEntity(authorDto)).willReturn(mappedAuthor);
+        given(userService.getUsername()).willReturn("test");
 
         // When
         Long result = authorService.createAuthor(authorDto);
@@ -142,6 +147,7 @@ class AuthorServiceTest {
         author.setId(authorId);
 
         given(authorRepository.findByIdOptional(authorId)).willReturn(Optional.of(author));
+        given(userService.getUsername()).willReturn("test");
 
         // When
         Long result = authorService.updateAuthor(authorId, authorDto);
@@ -160,6 +166,7 @@ class AuthorServiceTest {
         Long authorId = random.nextLong();
 
         given(authorRepository.findByIdOptional(authorId)).willReturn(Optional.empty());
+        given(userService.getUsername()).willReturn("test");
 
         // When / Then
         NotFoundException ex = assertThrows(NotFoundException.class, () -> authorService.updateAuthor(authorId, authorDto));
@@ -175,6 +182,7 @@ class AuthorServiceTest {
         author.setId(authorId);
 
         given(authorRepository.findByIdOptional(authorId)).willReturn(Optional.of(author));
+        given(userService.getUsername()).willReturn("test");
 
         // When
         authorService.deleteAuthor(authorId);
@@ -190,6 +198,7 @@ class AuthorServiceTest {
         Long authorId = random.nextLong();
 
         given(authorRepository.findByIdOptional(authorId)).willReturn(Optional.empty());
+        given(userService.getUsername()).willReturn("test");
 
         // When / Then
         NotFoundException ex = assertThrows(NotFoundException.class, () -> authorService.deleteAuthor(authorId));

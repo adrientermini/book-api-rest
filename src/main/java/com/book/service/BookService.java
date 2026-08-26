@@ -12,6 +12,7 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
 import jakarta.ws.rs.NotFoundException;
+import com.book.security.UserService;
 import org.jboss.logging.Logger;
 
 import java.util.List;
@@ -29,26 +30,29 @@ public class BookService {
     @Inject
     BookMapper bookMapper;
 
+    @Inject
+    UserService userService;
+
     private static final Logger LOG = Logger.getLogger(BookService.class);
 
     public List<BookListDisplayDto> getAllBooks() {
         List<BookEntity> books = bookRepository.listAll();
 
-        LOG.infov("|BookService | getAllBooks| {0} books found", books.size());
+        LOG.infov("|{0} | getAllBooks| {1} books found", userService.getUsername(), books.size());
         return books.stream().map(bookMapper::toBookListDisplayDto).toList();
     }
 
     public List<BookListDisplayDto> searchByFilters(BookFilter filter) {
         List<BookEntity> books = bookRepository.searchByFilters(filter);
 
-        LOG.infov("|BookService | searchByFilters| Searching book(s) with filter(s): {0}", filter);
+        LOG.infov("|{0} | searchByFilters| Searching book(s) with filter(s): {1}", userService.getUsername(), filter);
         return books.stream().map(bookMapper::toBookListDisplayDto).toList();
     }
 
     public Long createBook(BookDto bookDto) {
         AuthorEntity author = authorRepository.findByIdOptional(bookDto.getAuthorId())
                 .orElseThrow(() -> {
-                    LOG.warnv("|BookService | createBook| Author not found with id: {0}", bookDto.getAuthorId());
+                    LOG.warnv("|{0} | createBook| Author not found with id: {1}", userService.getUsername(), bookDto.getAuthorId());
                     return new NotFoundException("Author not found with id: " + bookDto.getAuthorId());
                 });
 
@@ -57,7 +61,7 @@ public class BookService {
         book.setAuthor(author);
 
         bookRepository.persist(book);
-        LOG.infov("|BookService | createBook| New book created with id: {0}", book.getId());
+        LOG.infov("|{0} | createBook| New book created with id: {1}", userService.getUsername(), book.getId());
 
         return book.getId();
     }
@@ -65,13 +69,13 @@ public class BookService {
     public Long updateBook(Long id, BookDto bookDto) {
         BookEntity book = bookRepository.findByIdOptional(id)
                 .orElseThrow(() -> {
-                    LOG.warnv("|BookService | updateBook| Book not found with id: {0}", id);
+                    LOG.warnv("|{0} | updateBook| Book not found with id: {1}", userService.getUsername(), id);
                     return new NotFoundException("Book not found with id: " + id);
                 });
 
         AuthorEntity author = authorRepository.findByIdOptional(bookDto.getAuthorId())
                 .orElseThrow(() -> {
-                    LOG.warnv("|BookService | updateBook| Author not found with id: {0}", bookDto.getAuthorId());
+                    LOG.warnv("|{0} | updateBook| Author not found with id: {1}", userService.getUsername(), bookDto.getAuthorId());
                     return new NotFoundException("Author not found with id: " + bookDto.getAuthorId());
                 });
 
@@ -80,18 +84,18 @@ public class BookService {
 
         bookRepository.persist(book);
 
-        LOG.infov("|BookService | updateBook| Book with id: {0} updated", book.getId());
+        LOG.infov("|{0} | updateBook| Book with id: {1} updated", userService.getUsername(), book.getId());
         return book.getId();
     }
 
     public void deleteBook(Long id) {
         BookEntity book = bookRepository.findByIdOptional(id)
                 .orElseThrow(() -> {
-                    LOG.warnv("|BookService | deleteBook| Book not found with id: {0}", id);
+                    LOG.warnv("|{0} | deleteBook| Book not found with id: {1}", userService.getUsername(),  id);
                     return new NotFoundException("Book not found with id: " + id);
                 });
 
         bookRepository.deleteById(book.getId());
-        LOG.infov("|BookService | deleteBook| Book with id: {0} deleted", book.getId());
+        LOG.infov("|{0} | deleteBook| Book with id: {1} deleted", userService.getUsername(), book.getId());
     }
 }

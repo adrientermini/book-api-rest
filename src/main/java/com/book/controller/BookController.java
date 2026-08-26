@@ -4,6 +4,8 @@ import com.book.dto.BookDto;
 import com.book.dto.BookFilter;
 import com.book.dto.BookListDisplayDto;
 import com.book.service.BookService;
+import io.quarkus.security.Authenticated;
+import jakarta.annotation.security.RolesAllowed;
 import jakarta.inject.Inject;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
@@ -17,6 +19,7 @@ import java.util.List;
 @Path("/api/books")
 @Produces(MediaType.APPLICATION_JSON)
 @Consumes(MediaType.APPLICATION_JSON)
+@Authenticated
 @Tag(name = "Book", description = "Operations related to books")
 public class BookController {
 
@@ -39,6 +42,7 @@ public class BookController {
     }
 
     @POST
+    @RolesAllowed("admin")
     @Operation(summary = "Create a new book")
     public Response createBook(BookDto createDto) {
         Long createdId = bookService.createBook(createDto);
@@ -49,6 +53,7 @@ public class BookController {
 
     @PUT
     @Path("/{id}")
+    @RolesAllowed("admin")
     @Operation(summary = "Update an existing book")
     public Response updateBook(@PathParam("id") Long id, BookDto updateDto) {
         Long updatedId = bookService.updateBook(id, updateDto);
@@ -57,6 +62,7 @@ public class BookController {
 
     @DELETE
     @Path("/{id}")
+    @RolesAllowed("admin")
     @Operation(summary = "Delete a book")
     public Response deleteBook(@PathParam("id") Long id) {
         bookService.deleteBook(id);

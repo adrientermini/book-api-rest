@@ -10,6 +10,7 @@ import com.book.utils.enums.GenreEnum;
 import com.book.utils.enums.LanguageEnum;
 import io.quarkus.test.InjectMock;
 import io.quarkus.test.junit.QuarkusTest;
+import io.quarkus.test.security.TestSecurity;
 import jakarta.ws.rs.NotFoundException;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -27,6 +28,7 @@ import static org.mockito.BDDMockito.willThrow;
 import static org.mockito.Mockito.when;
 
 @QuarkusTest
+@TestSecurity(user = "admin", roles = "admin")
 class AuthorControllerTest {
 
     @InjectMock

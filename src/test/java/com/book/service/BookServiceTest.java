@@ -8,6 +8,7 @@ import com.book.entity.BookEntity;
 import com.book.mapper.BookMapper;
 import com.book.repository.AuthorRepository;
 import com.book.repository.BookRepository;
+import com.book.security.UserService;
 import jakarta.ws.rs.NotFoundException;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
@@ -47,6 +48,9 @@ class BookServiceTest {
 
     @Mock
     BookMapper bookMapper;
+
+    @Mock
+    UserService currentUser;
 
     static final EasyRandom random = new EasyRandom(new EasyRandomParameters().randomizationDepth(2));
 

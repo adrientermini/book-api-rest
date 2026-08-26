@@ -1,0 +1,77 @@
+{
+  "realm": "book-api",
+  "enabled": true,
+  "roles": {
+    "realm": [
+      { "name": "admin", "description": "Administrator role" },
+      { "name": "user", "description": "Standard user role" }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "book-api-client",
+      "enabled": true,
+      "publicClient": false,
+      "secret": "book-api-secret",
+      "directAccessGrantsEnabled": true,
+      "serviceAccountsEnabled": false,
+      "standardFlowEnabled": true,
+      "redirectUris": ["*"],
+      "webOrigins": ["*"],
+      "protocol": "openid-connect",
+      "protocolMappers": [
+        {
+          "name": "realm-roles",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "config": {
+            "claim.name": "realm_access.roles",
+            "jsonType.label": "String",
+            "multivalued": "true",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "userinfo.token.claim": "true"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "ADM001",
+      "firstName": "Adrien",
+      "lastName": "Termini",
+      "enabled": true,
+      "email": "admin@book-api.com",
+      "attributes": {
+        "displayName": ["Termini Adrien"]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "ADM001",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["admin"]
+    },
+    {
+      "username": "USE001",
+      "firstName": "John",
+      "lastName": "Doe",
+      "enabled": true,
+      "email": "user@book-api.com",
+      "attributes": {
+        "displayName": ["Doe John"]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "USE001",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["user"]
+    }
+  ]
+}

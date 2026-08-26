@@ -8,6 +8,7 @@ import com.book.dto.AuthorListDisplayDto;
 import com.book.entity.AuthorEntity;
 import com.book.mapper.AuthorMapper;
 import com.book.repository.AuthorRepository;
+import com.book.security.UserService;
 import jakarta.ws.rs.NotFoundException;
 import org.jeasy.random.EasyRandom;
 import org.jeasy.random.EasyRandomParameters;
@@ -40,6 +41,8 @@ class AuthorServiceTest {
     AuthorRepository authorRepository;
     @Mock
     AuthorMapper authorMapper;
+    @Mock
+    UserService currentUser;
 
     @Test
     @DisplayName("getAllAuthors - Should return the list of all authors")

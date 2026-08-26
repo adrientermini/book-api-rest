@@ -50,7 +50,7 @@ class BookServiceTest {
     BookMapper bookMapper;
 
     @Mock
-    UserService currentUser;
+    UserService userService;
 
     static final EasyRandom random = new EasyRandom(new EasyRandomParameters().randomizationDepth(2));
 
@@ -60,6 +60,7 @@ class BookServiceTest {
         // Given
         List<BookEntity> books = random.objects(BookEntity.class, 5).toList();
         given(bookRepository.listAll()).willReturn(books);
+        given(userService.getUsername()).willReturn("test");
 
         // When
         List<BookListDisplayDto> result = bookService.getAllBooks();
@@ -79,6 +80,7 @@ class BookServiceTest {
         BookFilter filters = random.nextObject(BookFilter.class);
 
         given(bookRepository.searchByFilters(filters)).willReturn(books);
+        given(userService.getUsername()).willReturn("test");
 
         // When
         List<BookListDisplayDto> result = bookService.searchByFilters(filters);
@@ -104,6 +106,7 @@ class BookServiceTest {
 
         given(bookMapper.toBookEntity(bookDto)).willReturn(mappedBook);
         given(authorRepository.findByIdOptional(bookDto.getAuthorId())).willReturn(Optional.of(author));
+        given(userService.getUsername()).willReturn("test");
 
         // When
         Long result = bookService.createBook(bookDto);
@@ -121,6 +124,7 @@ class BookServiceTest {
         BookDto bookDto = random.nextObject(BookDto.class);
 
         given(authorRepository.findByIdOptional(bookDto.getAuthorId())).willReturn(Optional.empty());
+        given(userService.getUsername()).willReturn("test");
 
         // When / Then
         NotFoundException ex = assertThrows(NotFoundException.class, () -> bookService.createBook(bookDto));
@@ -140,6 +144,7 @@ class BookServiceTest {
 
         given(bookRepository.findByIdOptional(bookId)).willReturn(Optional.of(book));
         given(authorRepository.findByIdOptional(bookDto.getAuthorId())).willReturn(Optional.of(author));
+        given(userService.getUsername()).willReturn("test");
 
         // When
         Long result = bookService.updateBook(bookId, bookDto);
@@ -159,6 +164,7 @@ class BookServiceTest {
         Long bookId = random.nextLong();
 
         given(bookRepository.findByIdOptional(bookId)).willReturn(Optional.empty());
+        given(userService.getUsername()).willReturn("test");
 
         // When / Then
         NotFoundException ex = assertThrows(NotFoundException.class, () -> bookService.updateBook(bookId, bookDto));
@@ -177,6 +183,7 @@ class BookServiceTest {
 
         given(bookRepository.findByIdOptional(bookId)).willReturn(Optional.of(book));
         given(authorRepository.findByIdOptional(bookDto.getAuthorId())).willReturn(Optional.empty());
+        given(userService.getUsername()).willReturn("test");
 
         // When / Then
         NotFoundException ex = assertThrows(NotFoundException.class, () -> bookService.updateBook(bookId, bookDto));
@@ -192,6 +199,7 @@ class BookServiceTest {
         book.setId(bookId);
 
         given(bookRepository.findByIdOptional(bookId)).willReturn(Optional.of(book));
+        given(userService.getUsername()).willReturn("test");
 
         // When
         bookService.deleteBook(bookId);
@@ -207,6 +215,7 @@ class BookServiceTest {
         Long bookId = random.nextLong();
 
         given(bookRepository.findByIdOptional(bookId)).willReturn(Optional.empty());
+        given(userService.getUsername()).willReturn("test");
 
         // When / Then
         NotFoundException ex = assertThrows(NotFoundException.class, () -> bookService.deleteBook(bookId));
